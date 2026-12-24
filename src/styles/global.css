@@ -8,6 +8,7 @@
   /* -------Colors------- */
 
   /* --Primary */
+  --color-theme-pink-200: hsl(0, 80%, 86%);
   --color-theme-pink-400: hsl(0, 36%, 70%);
   --color-theme-red-500: hsl(0, 93%, 68%);
 

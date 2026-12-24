@@ -23,6 +23,7 @@ const heroDesktopOptimized = await getImage({ src: HeroDesktop, format: "webp" }
       <header class="order-1 px-8 py-8 lg:px-41 lg:py-16">
         <Logo class="h-full w-25 lg:w-40" />
       </header>
+
       <section class="order-3 flex-1 px-8 py-16 text-center lg:px-41 lg:py-18 lg:text-left">
         <h1
           class="mb-4 text-[2.5rem] leading-10.5 font-light tracking-[0.25em] text-theme-pink-400 uppercase lg:mb-5 lg:text-[4rem] lg:leading-17"
@@ -46,13 +47,14 @@ const heroDesktopOptimized = await getImage({ src: HeroDesktop, format: "webp" }
             />
             <button
               type="submit"
-              class="absolute right-0 cursor-pointer rounded-full bg-gradient-theme-coral px-6.5 py-3 shadow-theme-button hover:bg-theme-pink-400 lg:px-11 lg:py-4.75"
+              class="absolute right-0 cursor-pointer rounded-full bg-gradient-theme-coral px-6.5 py-3 shadow-theme-button hover:bg-theme-pink-200 hover:bg-none lg:px-11 lg:py-4.75"
               ><Arrow /></button
             >
           </div>
         </form>
       </section>
     </div>
+
     <div class="order-2">
       <picture class="block h-full w-full">
         <source
