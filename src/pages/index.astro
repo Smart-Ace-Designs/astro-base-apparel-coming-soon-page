@@ -1,27 +1,43 @@
 ---
-import { Image } from "astro:assets";
+import { getImage } from "astro:assets";
 import MainLayout from "@/layouts/MainLayout.astro";
 import Logo from "@/assets/logo.svg";
+import Arrow from "@/assets/icon-arrow.svg";
 import HeroMobile from "@/assets/hero-mobile.jpg";
 import HeroDesktop from "@/assets/hero-desktop.jpg";
-import Arrow from "@/assets/icon-arrow.svg";
+
+const heroMobileOptimized = await getImage({ src: HeroMobile, format: "webp" });
+const heroDesktopOptimized = await getImage({ src: HeroDesktop, format: "webp" });
 ---
 
 <MainLayout
   title="Frontend Mentor | Base Apparel Coming Soon Page"
   description="A Base Apparel coming soon page challenge from Frontend Mentor."
 >
-  <main class="grid grid-cols-1 md:bg-[url(../assets/bg-pattern-desktop.svg)]">
+  <main
+    class="grid grid-cols-1 md:grid-cols-[1.36fr_1fr] md:bg-[url(../assets/bg-pattern-desktop.svg)]"
+  >
     <header class="p-8">
       <Logo class="h-full w-25 md:w-40" />
     </header>
-    <div>
-      <Image
-        src={HeroMobile}
-        alt="A portrait of a woman dressed in a coral colored shirt standing in front of a plant."
-        class="h-full w-full object-cover"
-        loading="eager"
-      />
+    <div class="md:row-span-2">
+      <picture class="h-full w-full">
+        <source
+          media="(max-width: 767px)"
+          srcset={heroMobileOptimized.src}
+          width={heroMobileOptimized.attributes.width}
+          height={heroMobileOptimized.attributes.height}
+        />
+
+        <img
+          src={heroDesktopOptimized.src}
+          alt="A portrait of a woman dressed in a coral colored shirt standing in front of a plant"
+          width={heroDesktopOptimized.attributes.width}
+          height={heroDesktopOptimized.attributes.height}
+          loading="eager"
+          class="h-full w-full object-cover"
+        />
+      </picture>
     </div>
     <div class="px-8 py-16 text-center">
       <h1
