@@ -15,7 +15,7 @@ const heroDesktopOptimized = await getImage({ src: HeroDesktop, format: "webp" }
   description="A Base Apparel coming soon page challenge from Frontend Mentor."
 >
   <main
-    class="mx-auto flex min-h-dvh max-w-160 flex-col bg-gradient-theme-white lg:grid lg:max-w-full lg:grid-cols-[1.35fr_1fr] lg:bg-none"
+    class="mx-auto flex min-h-dvh max-w-160 flex-col bg-gradient-theme-white lg:grid lg:h-dvh lg:max-w-full lg:grid-cols-[1.35fr_1fr] lg:bg-none"
   >
     <div
       class="contents lg:flex lg:flex-col lg:bg-[url(../assets/bg-pattern-desktop.svg)] lg:bg-cover lg:bg-no-repeat"
@@ -55,7 +55,7 @@ const heroDesktopOptimized = await getImage({ src: HeroDesktop, format: "webp" }
       </section>
     </div>
 
-    <div class="order-2">
+    <div class="order-2 lg:h-full lg:overflow-hidden">
       <picture class="block h-full w-full">
         <source
           media="(max-width: 1023px)"
