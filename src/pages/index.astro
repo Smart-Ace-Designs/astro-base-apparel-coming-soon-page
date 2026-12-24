@@ -15,12 +15,12 @@ const heroDesktopOptimized = await getImage({ src: HeroDesktop, format: "webp" }
   description="A Base Apparel coming soon page challenge from Frontend Mentor."
 >
   <main
-    class="grid grid-cols-1 md:grid-cols-[1.36fr_1fr] md:bg-[url(../assets/bg-pattern-desktop.svg)]"
+    class="grid min-h-dvh grid-cols-1 md:grid-cols-[1.35fr_1fr] md:grid-rows-[auto_1fr] md:bg-[url(../assets/bg-pattern-desktop.svg)]"
   >
     <header class="p-8">
       <Logo class="h-full w-25 md:w-40" />
     </header>
-    <div class="md:row-span-2">
+    <div class="md:col-start-2 md:row-span-2 md:row-start-1">
       <picture class="h-full w-full">
         <source
           media="(max-width: 767px)"
