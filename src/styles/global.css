@@ -25,4 +25,7 @@
     hsl(0, 80%, 86%),
     hsl(0, 74%, 74%)
   );
+
+  /* --Shadows */
+  --shadow-theme-button: 0 15px 20px rgba(198, 110, 110, 0.25);
 }

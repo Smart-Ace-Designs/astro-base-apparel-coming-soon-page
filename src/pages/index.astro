@@ -4,13 +4,14 @@ import MainLayout from "@/layouts/MainLayout.astro";
 import Logo from "@/assets/logo.svg";
 import HeroMobile from "@/assets/hero-mobile.jpg";
 import HeroDesktop from "@/assets/hero-desktop.jpg";
+import Arrow from "@/assets/icon-arrow.svg";
 ---
 
 <MainLayout
   title="Frontend Mentor | Base Apparel Coming Soon Page"
   description="A Base Apparel coming soon page challenge from Frontend Mentor."
 >
-  <main class="grid grid-cols-1">
+  <main class="grid grid-cols-1 md:bg-[url(../assets/bg-pattern-desktop.svg)]">
     <header class="p-8">
       <Logo class="h-full w-25 md:w-40" />
     </header>
@@ -29,14 +30,24 @@ import HeroDesktop from "@/assets/hero-desktop.jpg";
         We're <strong class="font-semibold text-theme-gray-900">coming soon</strong>
       </h1>
 
-      <p class="mb-10 text-sm leading-5.5 text-theme-pink-400">
+      <p class="mb-9 text-sm leading-5.5 font-semibold text-theme-pink-400">
         Hello fellow shoppers! We're currently building our new fashion store. Add your email below
         to stay up-to-date with announcements and our launch deals.
       </p>
 
       <form novalidate>
-        <input type="email" placeholder="Email Address" />
-        <button type="submit">></button>
+        <div class="relative w-full rounded-full border border-theme-pink-400/50">
+          <input
+            type="email"
+            placeholder="Email Address"
+            class="w-full py-2.5 pr-30 outline-none placeholder:pl-5 placeholder:text-sm placeholder:text-theme-pink-400/50"
+          />
+          <button
+            type="submit"
+            class="absolute right-0 rounded-full bg-gradient-theme-coral px-6.5 py-3 shadow-theme-button"
+            ><Arrow /></button
+          >
+        </div>
       </form>
     </div>
   </main>
