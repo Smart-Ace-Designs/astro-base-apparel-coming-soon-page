@@ -1,12 +1,27 @@
 ---
+import { Image } from "astro:assets";
 import MainLayout from "@/layouts/MainLayout.astro";
+import Logo from "@/assets/logo.svg";
+import HeroMobile from "@/assets/hero-mobile.jpg";
+import HeroDesktop from "@/assets/hero-desktop.jpg";
 ---
 
 <MainLayout
   title="Frontend Mentor | Base Apparel Coming Soon Page"
   description="A Base Apparel coming soon page challenge from Frontend Mentor."
 >
-  <main>
+  <main class="grid grid-cols-1">
+    <header class="p-8">
+      <Logo class="h-full w-25" />
+    </header>
+    <div>
+      <Image
+        src={HeroMobile}
+        alt="A portrait of a woman dressed in a coral colored shirt standing in front of a plant."
+        class="h-full w-full object-cover"
+        loading="eager"
+      />
+    </div>
     <div>
       <h1>We're <strong>coming soon</strong></h1>
 
