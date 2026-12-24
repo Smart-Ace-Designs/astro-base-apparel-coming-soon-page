@@ -15,9 +15,9 @@ const heroDesktopOptimized = await getImage({ src: HeroDesktop, format: "webp" }
   description="A Base Apparel coming soon page challenge from Frontend Mentor."
 >
   <main
-    class="grid min-h-dvh grid-cols-1 md:grid-cols-[1.35fr_1fr] md:grid-rows-[auto_1fr] md:bg-[url(../assets/bg-pattern-desktop.svg)]"
+    class="grid min-h-dvh grid-cols-1 bg-no-repeat md:grid-cols-[1.35fr_1fr] md:grid-rows-[auto_1fr] md:bg-[url(../assets/bg-pattern-desktop.svg)]"
   >
-    <header class="p-8">
+    <header class="px-8 py-8 md:px-41 md:py-16">
       <Logo class="h-full w-25 md:w-40" />
     </header>
     <div class="md:col-start-2 md:row-span-2 md:row-start-1">
@@ -39,14 +39,16 @@ const heroDesktopOptimized = await getImage({ src: HeroDesktop, format: "webp" }
         />
       </picture>
     </div>
-    <div class="px-8 py-16 text-center">
+    <div class="px-8 py-16 text-center md:px-41 md:py-18 md:text-left">
       <h1
-        class="mb-4 text-[40px] leading-10.5 font-light tracking-[0.2em] text-theme-pink-400 uppercase"
+        class="mb-4 text-[2.5rem] leading-10.5 font-light tracking-[0.2em] text-theme-pink-400 uppercase md:mb-5 md:text-[4rem] md:leading-17"
       >
         We're <strong class="font-semibold text-theme-gray-900">coming soon</strong>
       </h1>
 
-      <p class="mb-9 text-sm leading-5.5 font-semibold text-theme-pink-400">
+      <p
+        class="mb-9 max-w-7/8 text-sm leading-5.5 text-theme-pink-400 md:mb-11 md:text-base md:leading-7"
+      >
         Hello fellow shoppers! We're currently building our new fashion store. Add your email below
         to stay up-to-date with announcements and our launch deals.
       </p>
@@ -56,11 +58,11 @@ const heroDesktopOptimized = await getImage({ src: HeroDesktop, format: "webp" }
           <input
             type="email"
             placeholder="Email Address"
-            class="w-full py-2.5 pr-30 outline-none placeholder:pl-5 placeholder:text-sm placeholder:text-theme-pink-400/50"
+            class="w-full py-2.5 pr-30 outline-none placeholder:pl-5 placeholder:text-sm placeholder:text-theme-pink-400/50 md:py-4"
           />
           <button
             type="submit"
-            class="absolute right-0 rounded-full bg-gradient-theme-coral px-6.5 py-3 shadow-theme-button"
+            class="absolute right-0 cursor-pointer rounded-full bg-gradient-theme-coral px-6.5 py-3 shadow-theme-button hover:bg-theme-pink-400 md:px-11 md:py-4.75"
             ><Arrow /></button
           >
         </div>
