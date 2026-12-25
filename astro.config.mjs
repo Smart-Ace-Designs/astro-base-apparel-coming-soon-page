@@ -3,6 +3,8 @@ import { defineConfig, fontProviders } from "astro/config";
 
 import tailwindcss from "@tailwindcss/vite";
 
+import netlify from "@astrojs/netlify";
+
 // https://astro.build/config
 export default defineConfig({
   vite: {
@@ -16,6 +18,7 @@ export default defineConfig({
       ],
     },
   },
+
   fonts: [
     {
       name: "Josefin Sans",
@@ -25,4 +28,6 @@ export default defineConfig({
       styles: ["normal"],
     },
   ],
+
+  adapter: netlify(),
 });
