@@ -2,7 +2,8 @@
 import { getImage } from "astro:assets";
 import MainLayout from "@/layouts/MainLayout.astro";
 import Logo from "@/assets/logo.svg";
-import Arrow from "@/assets/icon-arrow.svg";
+import ArrowIcon from "@/assets/icon-arrow.svg";
+import ErrorIcon from "@/assets/icon-error.svg";
 import HeroMobile from "@/assets/hero-mobile.jpg";
 import HeroDesktop from "@/assets/hero-desktop.jpg";
 
@@ -38,19 +39,34 @@ const heroDesktopOptimized = await getImage({ src: HeroDesktop, format: "webp" }
           below to stay up-to-date with announcements and our launch deals.
         </p>
 
-        <form novalidate class="relative w-full rounded-full border border-theme-pink-400/50">
-          <div>
+        <form novalidate class="w-full">
+          <label for="email" class="sr-only">Email</label>
+          <div class="relative">
             <input
+              id="email"
+              name="email"
               type="email"
+              aria-describedby="email-error"
+              required
+              autocomplete="off"
               placeholder="Email Address"
-              class="w-full py-2.5 pr-30 outline-none placeholder:pl-5 placeholder:text-sm placeholder:text-theme-pink-400/50 lg:py-4"
+              class="peer w-full rounded-full border border-theme-pink-400/50 py-2.5 pr-30 pl-6 text-theme-gray-900 outline-none placeholder:text-sm placeholder:text-theme-pink-400/50 aria-invalid:border-2 aria-invalid:border-theme-red-500 aria-invalid:pr-40 aria-invalid:text-theme-red-500 aria-invalid:focus:border-theme-red-500 lg:py-4 lg:pl-10"
             />
             <button
               type="submit"
-              class="absolute -right-1 cursor-pointer rounded-full bg-gradient-theme-coral px-6.5 py-3 shadow-theme-button hover:bg-theme-pink-200 hover:bg-none lg:px-11 lg:py-4.75"
-              ><Arrow /></button
+              class="absolute -right-1 cursor-pointer rounded-full bg-gradient-theme-coral px-6.5 py-3.25 shadow-theme-button hover:bg-theme-pink-200 hover:bg-none lg:px-11 lg:py-4.75"
+              ><ArrowIcon /></button
             >
+            <ErrorIcon
+              class="pointer-events-none absolute top-1/2 right-30 hidden -translate-y-1/2 peer-aria-invalid:block"
+            />
           </div>
+          <p
+            id="email-error"
+            class="mt-1 ml-6 text-left text-sm text-theme-red-500 lg:ml-10"
+            hidden
+          >
+          </p>
         </form>
       </section>
     </div>
@@ -76,3 +92,65 @@ const heroDesktopOptimized = await getImage({ src: HeroDesktop, format: "webp" }
     </div>
   </main>
 </MainLayout>
+
+<script>
+  import { actions, isInputError } from "astro:actions";
+  // import Swal from "sweetalert2";
+
+  document.addEventListener("astro:page-load", () => {
+    const form = document.querySelector("form") as HTMLFormElement;
+    const fields = ["email"] as const;
+
+    function renderFieldErrors(fieldErrors: Record<string, string[] | undefined> = {}) {
+      let firstInvalidInput: HTMLInputElement | null = null;
+
+      for (const name of fields) {
+        const input = form.querySelector<HTMLInputElement>(`[name="${name}"]`);
+        const errorEl = document.getElementById(`${name}-error`);
+        const message = fieldErrors[name]?.join(", ") ?? "";
+        const hasError = Boolean(message);
+
+        if (errorEl) {
+          errorEl.textContent = message;
+          errorEl.hidden = !hasError;
+        }
+
+        if (input) {
+          input.setAttribute("aria-invalid", String(hasError));
+          if (hasError && !firstInvalidInput) {
+            firstInvalidInput = input;
+          }
+        }
+      }
+
+      firstInvalidInput?.focus();
+    }
+
+    form?.addEventListener("submit", async (e) => {
+      e.preventDefault();
+
+      const formData = new FormData(form);
+      const { error, data } = await actions.notify(formData);
+
+      if (isInputError(error)) {
+        renderFieldErrors(error.fields);
+      } else {
+        renderFieldErrors();
+        form.reset();
+        if (document.activeElement instanceof HTMLElement) {
+          document.activeElement.blur();
+        }
+        // Swal.fire({
+        //   title: "Success!",
+        //   text: `Your email "${data?.email}" has been added to our notification list.`,
+        //   icon: "success",
+        //   buttonsStyling: false,
+        //   customClass: {
+        //     confirmButton:
+        //       "cursor-pointer rounded-sm px-6 py-3 shadow-lg outline-2 transition-colors duration-300 bg-gradient-theme-coral text-white hover:bg-theme-pink-200 outline-theme-pink-200 mb-6",
+        //   },
+        // });
+      }
+    });
+  });
+</script>
