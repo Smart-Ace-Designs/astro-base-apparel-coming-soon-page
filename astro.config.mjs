@@ -18,7 +18,8 @@ export default defineConfig({
       ],
     },
   },
-
+  output: "server",
+  adapter: netlify(),
   fonts: [
     {
       name: "Josefin Sans",
@@ -28,6 +29,4 @@ export default defineConfig({
       styles: ["normal"],
     },
   ],
-
-  adapter: netlify(),
 });
