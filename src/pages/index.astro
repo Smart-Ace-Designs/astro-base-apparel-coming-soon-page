@@ -95,15 +95,13 @@ const heroDesktopOptimized = await getImage({ src: HeroDesktop, format: "webp" }
 
 <script>
   import { actions, isInputError } from "astro:actions";
-  // import Swal from "sweetalert2";
+  import Swal from "sweetalert2";
 
   document.addEventListener("astro:page-load", () => {
     const form = document.querySelector("form") as HTMLFormElement;
     const fields = ["email"] as const;
 
     function renderFieldErrors(fieldErrors: Record<string, string[] | undefined> = {}) {
-      let firstInvalidInput: HTMLInputElement | null = null;
-
       for (const name of fields) {
         const input = form.querySelector<HTMLInputElement>(`[name="${name}"]`);
         const errorEl = document.getElementById(`${name}-error`);
@@ -117,13 +115,8 @@ const heroDesktopOptimized = await getImage({ src: HeroDesktop, format: "webp" }
 
         if (input) {
           input.setAttribute("aria-invalid", String(hasError));
-          if (hasError && !firstInvalidInput) {
-            firstInvalidInput = input;
-          }
         }
       }
-
-      firstInvalidInput?.focus();
     }
 
     form?.addEventListener("submit", async (e) => {
@@ -137,19 +130,16 @@ const heroDesktopOptimized = await getImage({ src: HeroDesktop, format: "webp" }
       } else {
         renderFieldErrors();
         form.reset();
-        if (document.activeElement instanceof HTMLElement) {
-          document.activeElement.blur();
-        }
-        // Swal.fire({
-        //   title: "Success!",
-        //   text: `Your email "${data?.email}" has been added to our notification list.`,
-        //   icon: "success",
-        //   buttonsStyling: false,
-        //   customClass: {
-        //     confirmButton:
-        //       "cursor-pointer rounded-sm px-6 py-3 shadow-lg outline-2 transition-colors duration-300 bg-gradient-theme-coral text-white hover:bg-theme-pink-200 outline-theme-pink-200 mb-6",
-        //   },
-        // });
+        Swal.fire({
+          title: "Success!",
+          text: `Your email "${data?.email}" has been added to our notification list.`,
+          icon: "success",
+          buttonsStyling: false,
+          customClass: {
+            confirmButton:
+              "cursor-pointer rounded-sm px-6 py-3 shadow-lg outline-2 transition-colors duration-300 bg-gradient-theme-coral text-white outline-none mb-6",
+          },
+        });
       }
     });
   });
